@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Come Back To Me?</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            background: #111;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* PAGE 1 */
+        #page1 {
+            background: linear-gradient(135deg, #f0ec0f, rgb(245, 209, 8));
+        }
+
+        .photo {
+            width: min(80vw, 300px);
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #ff1744;
+            color: white;
+        }
+
+        /* PAGE 2 */
+        #page2 {
+            background: linear-gradient(#0f172a, #1e293b);
+            color: white;
+        }
+
+        /* PAGE 3 */
+        #page3 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            width: min(90%, 400px);
+        }
+
+        /* PAGE 4 */
+        #page4 {
+            background: black;
+            color: white;
+            position: relative;
+        }
+
+        .big-heart {
+            font-size: 120px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+
+        <h2>💖 Will You Come Back To Me? 💖</h2>
+
+        <img src="1.jpg" class="photo">
+
+
+        <div>
+            <button id="yesBtn" onclick="nextPage(2)">
+                YES ❤️
+            </button>
+
+            <button id="noBtn" onclick="growYes()">
+                NO 😢
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+
+        <h1>At the time when you left me</h1>
+
+        <img src="2.jpg" high="20px" class="photo">
+
+        <p id="story"></p>
+
+        <br>
+
+        <button onclick="nextPage(3)">
+            Continue ❤️
+        </button>
+
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+
+        <div class="memory-card">
+
+            <h1>When we stay together</h1>
+
+            <img src="3.jpg" height="320px" width="190px" class="photo">
+
+            <h2> ❤️ Baby ❤️</h2>
+            <div>
+            </div>
+            <p>
+                Every memory with you feels special.
+            </p>
+
+            <br>
+
+            <button onclick="nextPage(4)">
+                🎁 Open Surprise 🎁
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+
+
+
+        <h1>Thank You For Coming Back</h1>
+
+        <p>You made me feel live again</p>
+
+        <br>
+
+        <img src="4.jpg" class="photo">
+
+        <div>
+
+            <button onclick="hug()">
+                💌 Send Hug
+            </button>
+
+            <button onclick="rose()">
+                🌹 Take Rose
+            </button>
+
+        </div>
+
+        <p id="finalMsg"></p>
+
+    </div>
+
+    <script>
+
+        let size = 1;
+        let clicks = 0;
+
+        const messages = [
+            "Are you sure? 🥺",
+            "Really sure? 😭",
+
+            "Don't leave him 😢",
+            "Last chance ❤️"
+        ];
+
+        function growYes() {
+
+            clicks++;
+
+            size += .3;
+
+            document.getElementById("yesBtn").style.transform =
+                `scale(${size})`;
+
+            document.getElementById("msg").innerText =
+                messages[Math.min(clicks - 1, messages.length - 1)];
+
+            if (clicks >= 3) {
+
+                let btn = document.getElementById("noBtn");
+
+                btn.style.position = "absolute";
+
+                btn.style.left =
+                    Math.random() * (window.innerWidth - 120) + "px";
+
+                btn.style.top =
+                    Math.random() * (window.innerHeight - 80) + "px";
+            }
+        }
+
+        function nextPage(num) {
+
+            document
+                .querySelectorAll(".page")
+                .forEach(p => p.classList.remove("active"));
+
+            document
+                .getElementById("page" + num)
+                .classList.add("active");
+
+            if (num === 2) {
+                startStory();
+            }
+        }
+
+        function startStory() {
+
+            let text = [
+                "I searched everywhere...",
+                "I waited every day...",
+                "And finally...",
+                "You came back ❤️"
+            ];
+
+            let i = 0;
+
+            let box =
+                document.getElementById("story");
+
+            box.innerHTML = "";
+
+            let timer = setInterval(() => {
+
+                box.innerHTML += text[i] + "<br><br>";
+
+                i++;
+
+                if (i === text.length) {
+                    clearInterval(timer);
+                }
+
+            }, 1000);
+        }
+
+        function hug() {
+
+            document.getElementById("finalMsg")
+                .innerHTML =
+                "🤗 Hug Delivered Successfully!";
+        }
+
+        function rose() {
+
+            document.getElementById("finalMsg")
+                .innerHTML =
+                "🌹 Rose Accepted!";
+        }
+
+    </script>
+
+</body>
+
+</html>
